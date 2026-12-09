@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getSlots,localDate,toTime} from '../src/js/booking.js';
+const now=new Date(2026,11,9,12,5);
+test('weekday hours and service duration',()=>{const slots=getSlots('2026-12-10',75,now);assert.equal(slots[0],'10:00');assert.equal(slots.at(-1),'16:30');});
+test('Saturday hours',()=>assert.equal(getSlots('2026-12-12',45,now).at(-1),'15:00'));
+test('Sunday and past dates',()=>{assert.deepEqual(getSlots('2026-12-13',30,now),[]);assert.deepEqual(getSlots('2026-12-08',30,now),[]);});
+test('today excludes elapsed times',()=>assert.equal(getSlots('2026-12-09',30,now)[0],'12:30'));
+test('invalid dates and services',()=>{assert.deepEqual(getSlots('2026-12-99',30,now),[]);assert.deepEqual(getSlots('2026-12-10',0,now),[]);assert.deepEqual(getSlots('2026-12-10',600,now),[]);});
+test('formatting',()=>{assert.equal(localDate(now),'2026-12-09');assert.equal(toTime(675),'11:15');});

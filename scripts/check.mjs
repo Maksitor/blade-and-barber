@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFile,access} from 'node:fs/promises';
+const root=new URL('../',import.meta.url);
+const html=await readFile(new URL('index.html',root),'utf8');
+for(const id of ['about','services','team','gallery','booking','contact','lightbox'])assert(html.includes(`id="${id}"`),`Missing ${id}`);
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'Duplicate IDs');
+for(const [,ref] of html.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g))await access(new URL(ref,root));
+for(const [,anchor] of html.matchAll(/href="#([^"#]+)"/g))assert(ids.includes(anchor),`Missing target ${anchor}`);
+assert(html.includes('type="submit" disabled'));assert(html.includes('No personal information is needed'));
+const js=await readFile(new URL('src/js/main.js',root),'utf8');assert(js.includes('e.preventDefault()'));assert(!/\b(fetch|XMLHttpRequest|localStorage|sessionStorage)\s*[.(]/.test(js));
+console.log('Source checks passed: sections, unique IDs, anchors, local files and demo safeguards.');

@@ -1,0 +1,19 @@
+{
+  "name": "blade-and-barber",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node scripts/check.mjs && node --test scripts/booking.test.mjs",
+    "export": "node scripts/export.mjs"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  },
+  "dependencies": {
+    "lucide-static": "^0.468.0"
+  }
+}
