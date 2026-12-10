@@ -84,7 +84,6 @@ Blade-and-Barber-v3/
 
 ## Launch checklist
 
-- Replace AI-generated demo visuals with your own appropriately licensed photographs for a real salon. Keep AI labeling if retaining the concept visuals.
 - Replace all fictional names, prices, hours, contact information and sample testimonials.
 - Connect a booking backend only if live appointments are needed.
 - Run `npm test`, `npm run build` and `npm run preview`; verify on desktop and mobile.
